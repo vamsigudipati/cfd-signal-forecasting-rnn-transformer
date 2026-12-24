@@ -56,3 +56,7 @@ All paths inside the notebooks are relative to `notebooks/`, so run them from th
 - In Stage 3 the Transformer, trained with its notebook's settings (learning rate 1e-4, 50 epochs, never stopping early), does not beat persistence over three seeds, while the recurrent networks of its Experiment 4, predicting all 10 steps, reach about 0.036.
 - Stage 4 shows what the extra complexity buys. On the same windows, a linear autoregressive model fitted by least squares in 42 ms reaches 0.0004, 77 to 258 times lower than any network (SimpleRNN 0.0306, GRU 0.0307, LSTM 0.0354, Transformer 0.1031); fitted on only the last 2 values it already reaches 0.035. The signal is smooth over 10 samples, so at these horizons the networks are not needed; whether they pay off at longer horizons is Stage 5's question.
 - Stage 5 answers it on one set of windows scored at 10, 30, 100 and 300 steps ahead: the GRU never beats the linear model beyond its seed range (error ratios 73×, 4.8×, 1.3× and 1.07×), and at 300 steps both approach the error of predicting the mean. The Transformer, given the recurrent networks' training budget, beats persistence (0.064 against 0.094, beyond the seed range) but stays far from the GRU (0.029): the Stage 3 gap was partly its 1e-4 learning rate, not only its architecture.
+
+## Licence
+
+The code I wrote in this repository is under the MIT License; see `LICENSE`. The licence covers the code only, not the signal file in `data/`.
